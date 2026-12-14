@@ -1,3 +1,1 @@
-// Public configuration only. Never put service_role, sb_secret or SMTP credentials here.
-// Keep enabled:false until SQL, admin and invite Edge Function are configured.
-window.CP_CONFIG={enabled:false,url:"",publishableKey:""};
+window.CP_CONFIG={enabled:true,endpoint:"https://fra.cloud.appwrite.io/v1",projectId:"6b1fe6e6001f2168cd4c"};
