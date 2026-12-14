@@ -1,3 +1,4 @@
+/* CEZ PISMO adaptation: expose existing local config/voice loaders to avoid XHR in sandbox. Original GPL notices follow. */
 /*
 	meSpeak  v.1.9.6
 	based on speak.js, https://github.com/kripken/speak.js
@@ -7346,4 +7347,4 @@ else{if(self.console)console.log('Failed to load config-data from '+this.url+': 
 else{if(self.console)console.log('Failed to load config-data from '+this.url+': Received status '+req.status+'.');}
 this.request=this.handler=this.userCallback=null;}}
 function unloadHandler(event){unloading=true;stopSound();audioPool={};webSoundPool={};}
-window.addEventListener('unload',unloadHandler,false);return{speak:speak,speakMultipart:speakMultipart,loadConfig:loadConfig,loadVoice:loadVoice,setDefaultVoice:setDefaultVoice,getDefaultVoice:getDefaultVoice,setVolume:setVolume,getVolume:getVolume,play:playSound,isConfigLoaded:isConfigLoaded,isVoiceLoaded:isVoiceLoaded,resetQueue:resetQueue,canPlay:canPlaybackWav,stop:stopSound}})();
+window.addEventListener('unload',unloadHandler,false);return{speak:speak,speakMultipart:speakMultipart,loadConfig:loadConfig,loadVoice:loadVoice,loadConfigData:setConfigData,loadVoiceData:setVoiceData,setDefaultVoice:setDefaultVoice,getDefaultVoice:getDefaultVoice,setVolume:setVolume,getVolume:getVolume,play:playSound,isConfigLoaded:isConfigLoaded,isVoiceLoaded:isVoiceLoaded,resetQueue:resetQueue,canPlay:canPlaybackWav,stop:stopSound}})();
