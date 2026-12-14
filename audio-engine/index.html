@@ -1,0 +1,12 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://croshark.github.io 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; style-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Lokálny hlas CEZ PÍSMO</title></head><body><script src="mespeak.js?v=1"></script><script src="data.js?v=1"></script><script>
+(function(){
+ const origin="https://croshark.github.io";
+ function reply(type,extra={},transfer=[]){parent.postMessage({channel:"cp-local-voice",type,...extra},origin,transfer)}
+ let ready=false;
+ try{meSpeak.loadConfigData(window.CP_ESPEAK_CONFIG);meSpeak.loadVoiceData(window.CP_ESPEAK_VOICE);meSpeak.setDefaultVoice("sk");ready=meSpeak.isConfigLoaded()&&meSpeak.isVoiceLoaded("sk")}catch(err){}
+ addEventListener("message",ev=>{if(ev.source!==parent||ev.origin!==origin||ev.data?.channel!=="cp-local-voice")return;const x=ev.data;if(x.type==="ping"){reply(ready?"ready":"failed");return}if(x.type!=="synthesize"||typeof x.id!=="number")return;
+  try{if(!ready||typeof x.text!=="string"||!x.text.trim()||x.text.length>2000)throw Error("voice");const rate=Math.max(.65,Math.min(1.2,Number(x.rate)||.85));const wav=meSpeak.speak(x.text,{voice:"sk",rawdata:true,speed:Math.round(175*rate),amplitude:100,pitch:49});if(!(wav instanceof ArrayBuffer)||wav.byteLength<44||wav.byteLength>18000000)throw Error("wav");reply("wav",{id:x.id,wav},[wav])}catch(err){reply("error",{id:x.id})}
+ });
+ reply(ready?"ready":"failed");
+})();
+</script></body></html>
