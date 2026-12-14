@@ -3,9 +3,9 @@ window.CPAcademy=(()=>{
  const people=window.CP_PEOPLE,stories=window.CP_STORIES,gloss=window.CP_GLOSSARY,timeline=window.CP_TIMELINE,packs=window.CP_PACKS,cases=window.CP_CASES;
  const m=()=>document.getElementById("main"),e=x=>esc(x),btn=(label,action,secondary=false)=>'<button type="button" class="btn '+(secondary?'secondary ':'')+'full" style="margin-top:8px" onclick="'+action+'">'+label+'</button>';
  const base="https://biblia.sk/";
- const slugs={Gn:"gn",Ex:"ex",Joz:"joz",Ž:"z",Mt:"mt",Mk:"mk",Lk:"lk",Jn:"jn",Sk:"sk",Ef:"ef","1Kor":"1kor","1Jn":"1jn",Gal:"ga",Jak:"jk",Dan:"dan"};
- function refLink(ref){const match=String(ref).match(/^(\S+)\s+(\d+)/);return match&&slugs[match[1]]?link(slugs[match[1]]+"/"+match[2]):base}
- function readLink(ref){return '<a class="ac-ref" href="'+refLink(ref)+'" target="_blank" rel="noopener noreferrer">📖 '+e(ref)+' · čítať na Biblia.sk ↗</a>'}
+ const slugs={"Gn":"gn","Ex":"ex","Lv":"lv","Nm":"nm","Dt":"dt","Joz":"joz","Sud":"sdc","Rút":"rut","1Sam":"1sam","2Sam":"2sam","1Kr":"1krl","2Kr":"2krl","1Par":"1krn","2Par":"2krn","Ezd":"ezd","Neh":"neh","Est":"est","Jób":"job","Ž":"z","Prís":"pris","Kaz":"koh","Pies":"vlp","Iz":"iz","Jer":"jer","Nár":"nar","Ez":"ez","Dan":"dan","Oz":"oz","Joel":"joel","Am":"am","Abd":"abd","Jon":"jon","Mich":"mich","Nah":"nah","Hab":"hab","Sof":"sof","Hag":"ag","Zach":"zach","Mal":"mal","Mt":"mt","Mk":"mk","Lk":"lk","Jn":"jn","Sk":"sk","Rim":"rim","1Kor":"1kor","2Kor":"2kor","Gal":"gal","Ef":"ef","Fil":"flp","Kol":"kol","1Tes":"1tes","2Tes":"2tes","1Tim":"1tim","2Tim":"2tim","Tít":"tit","Flm":"flm","Heb":"heb","Jak":"jk","1Pt":"1pt","2Pt":"2pt","1Jn":"1jn","2Jn":"2jn","3Jn":"3jn","Júd":"jud","Zj":"zj"};
+ function refLink(ref){const match=String(ref).match(/^(\S+)(?:\s+(\d+))?/);return match&&slugs[match[1]]?link(slugs[match[1]]+"/"+(match[2]||"1")):base}
+ function readLink(ref){return '<a class="ac-ref" href="'+refLink(ref)+'" target="_blank" rel="noopener noreferrer">📖 '+e(ref)+' · otvoriť začiatok pasáže ↗</a>'}
  function state(){if(!st.academy||typeof st.academy!=="object"||Array.isArray(st.academy))st.academy={};const d=st.academy;if(!Array.isArray(d.done))d.done=[];if(!d.plans||typeof d.plans!=="object"||Array.isArray(d.plans))d.plans={};if(!Array.isArray(d.training))d.training=[];return d}
  const q=(id,prompt,correct,options,ref)=>({id,prompt,correct,options:[...new Set(options)],ref});
  const womanNames=new Set(["Eva","Sára","Hagar","Rebeka","Lea","Ráchel","Miriam","Rachab","Debora","Rút","Noemi","Hana","Abigail","Ester","Mária","Marta","Mária Magdaléna"]);
