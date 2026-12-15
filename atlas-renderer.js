@@ -18,10 +18,10 @@ window.CPAtlas=(()=>{
  };
  const regions={
  paul1:[[263,45,"MALÁ ÁZIA"],[419,129,"SÝRIA"],[214,317,"CYPRUS"],[113,393,"Stredozemné more",1]],
- paul2:[[320,161,"MALÁ ÁZIA"],[48,54,"MACEDÓNSKO"],[73,307,"GRÉCKO"],[175,218,"Egejské more",1],[257,377,"Stredozemné more",1]],
- paul3:[[322,104,"MALÁ ÁZIA"],[50,26,"MACEDÓNSKO"],[56,244,"GRÉCKO"],[355,279,"CYPRUS"],[235,331,"Stredozemné more",1],[260,152,"Egejské more",1]],
- galilee:[[210,79,"GALILEA"],[35,312,"Stredozemné",1],[35,326,"more",1],[422,330,"Východ",0]],
- exodus:[[112,278,"EGYPT"],[291,239,"SINAJ"],[430,177,"MOÁB"],[145,52,"Stredozemné more",1],[218,368,"Suezský záliv",1],[359,400,"Červené more",1]]
+ paul2:[[320,161,"MALÁ ÁZIA"],[48,54,"MACEDÓNSKO"],[31,193,"GRÉCKO"],[257,377,"Stredozemné more",1]],
+ paul3:[[322,104,"MALÁ ÁZIA"],[54,86,"MACEDÓNSKO"],[355,279,"CYPRUS"],[235,331,"Stredozemné more",1]],
+ galilee:[[210,79,"GALILEA"]],
+ exodus:[[112,278,"EGYPT"],[291,239,"SINAJ"],[430,177,"MOÁB"],[145,52,"Stredozemné more",1],[359,400,"Červené more",1]]
  };
  const esc=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
  const xy=(g,p)=>[(p[2]-g[0])/(g[2]-g[0])*500,(g[3]-p[1])/(g[3]-g[1])*420];
