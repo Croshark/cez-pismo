@@ -104,3 +104,33 @@ button.sc-atlas-person:hover{background:var(--soft);border-radius:8px}
  .sc-atlas-detail{padding:15px!important}
  .sc-atlas-rail .panel{padding:15px}
 }
+
+/* Parchment genealogy – design 4, scoped exclusively to family trees. */
+.sc-family-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}
+.sc-family-tab{border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-weight:700;font-size:13px;line-height:1.35;padding:12px 8px;cursor:pointer}
+.sc-family-tab.active{background:#234c40;color:#fff4db;border-color:#c49b4b}
+.sc-family-panel{padding:15px!important;min-width:0}
+.sc-family-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sc-family-toolbar strong{font-family:Georgia,serif;font-size:21px}
+.sc-family-toolbar .sub{font-size:12px;margin:5px 0 0}
+.sc-family-zoom{display:flex;gap:5px;flex-shrink:0}
+.sc-family-zoom button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #c3ad7d;background:#fff3d4;color:#234c40;border-radius:8px;font-size:20px;cursor:pointer}
+.sc-tree-frame{overflow:auto;max-height:min(65vh,680px);width:100%;border:1px solid #c2a16a;border-radius:14px;background:#efe2c1;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-color:#b69a64 #efe2c1}
+#sc-tree-graphic{width:100%;min-width:0;margin-inline:auto}
+.sc-parchment-tree{display:block;width:100%;height:auto;max-width:none}
+.sc-tree-person{cursor:pointer;outline:none}
+.sc-tree-person:focus-visible rect{stroke:#234c40;stroke-width:4}
+.sc-family-caption{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);gap:10px;margin:10px 0}
+.sc-family-caption span:first-child{display:flex;align-items:center;gap:6px}
+.sc-family-caption i{display:inline-block;width:12px;height:12px;border:1px solid #cba355;background:#234c40;border-radius:5px}
+.sc-family-panel>p.sub{font-size:13px;line-height:1.5}
+.sc-family-panel label{display:block}
+.sc-family-panel select{width:100%;margin-top:5px}
+.sc-family-detail h3{margin:18px 0 8px;font-size:16px}
+.sc-family-detail>p{margin-top:12px}
+.sc-family-relatives{display:flex;flex-wrap:wrap;gap:7px}
+.sc-family-relative{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.sc-family-relative:hover,.sc-family-tab:hover{border-color:var(--gold)}
+.sc-family-zoom button:focus-visible,.sc-family-tab:focus-visible,.sc-family-relative:focus-visible{outline:2px solid #b69555;outline-offset:2px}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){.shell:has(.sc-family-panel){grid-template-columns:210px minmax(0,1fr)}.shell:has(.sc-family-panel)>.side{display:none}.sc-family-panel{padding:20px!important}.sc-family-tab{font-size:15px}}
+@media(max-width:620px){.sc-family-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-family-tab{padding:10px 6px;font-size:12px}.sc-family-panel{padding:10px!important}.sc-family-toolbar strong{font-size:19px}.sc-family-zoom button{width:31px;height:34px}.sc-family-toolbar{gap:6px}}
