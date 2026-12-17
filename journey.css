@@ -1,0 +1,27 @@
+/* Main journey only; existing navigation and module design unchanged. */
+.jp-levels{display:grid;gap:12px;margin:12px 0 20px}
+.jp-level{width:100%;display:flex;align-items:center;text-align:left;gap:15px;padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);cursor:pointer}
+.jp-level.active{border:2px solid var(--gold);padding:16px;background:var(--soft)}
+.jp-emblem{display:block;width:76px;height:76px;flex-shrink:0}
+.jp-level-info{flex:1;min-width:0;display:grid;gap:5px}
+.jp-level-info strong{font-family:Georgia,serif;font-size:23px}
+.jp-level-info small{color:var(--muted);font-size:12px;line-height:1.45}
+.jp-level-info .progress{height:7px;margin:3px 0}
+.jp-chevron{font-size:23px;color:var(--gold)}
+.jp-level-summary .row{flex-wrap:wrap}
+.jp-level-summary .btn{margin-top:8px}
+.jp-medal{width:92px;height:92px;margin:10px auto}
+.jp-medal.small{width:58px;height:58px;margin:0;flex-shrink:0}
+.jp-medal.locked{filter:grayscale(.85);opacity:.5}
+.jp-result .btn,.jp-result-action .btn{margin-top:12px}
+.jp-result-action{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.jp-exam{text-align:center;border-color:var(--gold)}
+.jp-certificate{text-align:center;border:3px double var(--gold)}
+.jp-certificate label{text-align:left;display:block;margin:20px auto 10px;max-width:380px}
+.jp-certs{display:grid;gap:10px}
+.jp-cert-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.jp-cert-row>div{flex:1;min-width:0}
+.jp-cert-row p{margin:5px 0}
+.jp-cert-row .btn{font-size:13px;padding:8px 12px}
+@media(min-width:1200px) and (hover:hover) and (pointer:fine){.jp-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.jp-level,.jp-level.active{flex-direction:column;align-items:flex-start;padding:15px;position:relative}.jp-level-info{width:100%}.jp-level-info strong{font-size:20px}.jp-chevron{position:absolute;right:13px;top:15px}.jp-emblem{width:64px;height:64px}}
+@media(max-width:620px){.jp-level{gap:12px;padding:13px}.jp-level.active{padding:12px}.jp-emblem{width:58px;height:58px}.jp-level-info strong{font-size:21px}.jp-level-info small{font-size:12px}}
